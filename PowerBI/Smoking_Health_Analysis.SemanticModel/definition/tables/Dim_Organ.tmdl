@@ -1,0 +1,48 @@
+table Dim_Organ
+	lineageTag: 5591b283-ff37-57c5-9766-f91a238125fc
+
+	column Diagnosed_Organ
+		dataType: string
+		isKey
+		lineageTag: 130dad6c-5976-5c92-a12c-60e70923aba5
+		summarizeBy: none
+		sourceColumn: Diagnosed_Organ
+		sortByColumn: Organ_Sort
+
+	column Organ_Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 48b9c132-46c9-5bb2-8809-fab9a660ac24
+		summarizeBy: none
+		sourceColumn: Organ_Sort
+
+	column Has_Recorded_Organ_Flag
+		dataType: boolean
+		lineageTag: 718c75ba-d238-5fbd-b32b-7f5fc372456d
+		summarizeBy: none
+		sourceColumn: Has_Recorded_Organ_Flag
+
+	column Organ_System
+		dataType: string
+		lineageTag: c1c07549-19d0-5d3e-b764-f6519e6f4896
+		summarizeBy: none
+		sourceColumn: Organ_System
+
+	partition Dim_Organ = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(
+				        {
+				            {"Lungs", 1, true, "Respiratory"},
+				            {"Heart", 2, true, "Cardiovascular"},
+				            {"Liver", 3, true, "Hepatic"},
+				            {"Kidneys", 4, true, "Renal"},
+				            {"No Recorded Organ Condition", 5, false, "None / Systemic Only"}
+				        },
+				        type table [Diagnosed_Organ = text, Organ_Sort = Int64.Type, Has_Recorded_Organ_Flag = logical, Organ_System = text]
+				    )
+				in
+				    Source
+

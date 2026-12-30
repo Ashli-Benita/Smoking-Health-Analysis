@@ -1,0 +1,46 @@
+table Dim_Smoking_Status
+	lineageTag: 12e28e92-01f2-5223-a6e1-030ff1e9f5b2
+
+	column Smoking_Status
+		dataType: string
+		isKey
+		lineageTag: 12516279-2e6b-5f0c-851d-7a718f62161b
+		summarizeBy: none
+		sourceColumn: Smoking_Status
+		sortByColumn: Smoking_Status_Sort
+
+	column Smoking_Status_Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f818019a-5efb-5a1f-8616-9de46ba4ebf5
+		summarizeBy: none
+		sourceColumn: Smoking_Status_Sort
+
+	column Status_Color_Hex
+		dataType: string
+		lineageTag: 1c07859a-d44b-54d9-ba2c-1904c6959698
+		summarizeBy: none
+		sourceColumn: Status_Color_Hex
+
+	column Status_Group_Note
+		dataType: string
+		lineageTag: 61c5a756-2292-5bb8-a8bd-9493a866e66d
+		summarizeBy: none
+		sourceColumn: Status_Group_Note
+
+	partition Dim_Smoking_Status = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(
+				        {
+				            {"Current Smoker", 1, "#DC2626", "Active Smoking"},
+				            {"Former Smoker", 2, "#F59E0B", "Past Smoking History"},
+				            {"Never Smoked", 3, "#0D9488", "No Smoking History"}
+				        },
+				        type table [Smoking_Status = text, Smoking_Status_Sort = Int64.Type, Status_Color_Hex = text, Status_Group_Note = text]
+				    )
+				in
+				    Source
+

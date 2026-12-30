@@ -1,0 +1,24 @@
+relationship af75b5e5-d1cb-5282-9ef0-c22680f47836
+	fromColumn: Fact_PatientHealth.Diagnosis_Date
+	toColumn: Dim_Date.Date
+
+relationship 6bbd0b86-4de7-5499-98a3-6c9fcbcdd936
+	fromColumn: Fact_PatientHealth.Gender
+	toColumn: Dim_Gender.Gender
+
+relationship 6171ebe8-9697-5f6e-810a-4ce2d243c078
+	fromColumn: Fact_PatientHealth.Region
+	toColumn: Dim_Region.Region
+
+relationship 017e3a76-f32f-541f-be28-9917890deb88
+	fromColumn: Fact_PatientHealth.Smoking_Status
+	toColumn: Dim_Smoking_Status.Smoking_Status
+
+relationship 6e0a37c0-6ff5-55a4-9213-ac34da9bd457
+	fromColumn: Fact_PatientHealth.Diagnosed_Organ
+	toColumn: Dim_Organ.Diagnosed_Organ
+
+relationship 2eb0aca7-fb07-5911-bc7d-03a6d5d3167a
+	fromColumn: Fact_PatientHealth.Age_Group
+	toColumn: Dim_Age_Group.Age_Group
+

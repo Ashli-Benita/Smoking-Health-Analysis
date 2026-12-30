@@ -1,0 +1,36 @@
+table Dim_Region
+	lineageTag: 0b985fa6-0fa2-51bb-b9f9-e07f2e6fda1e
+
+	column Region
+		dataType: string
+		isKey
+		lineageTag: fee48f0f-8700-5a86-b479-2c685dc81923
+		summarizeBy: none
+		sourceColumn: Region
+		sortByColumn: Region_Sort
+
+	column Region_Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 89b0bb48-df45-538c-94da-667605e1d6b4
+		summarizeBy: none
+		sourceColumn: Region_Sort
+
+	partition Dim_Region = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(
+				        {
+				            {"North", 1},
+				            {"West", 2},
+				            {"South", 3},
+				            {"East", 4},
+				            {"Central", 5}
+				        },
+				        type table [Region = text, Region_Sort = Int64.Type]
+				    )
+				in
+				    Source
+

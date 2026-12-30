@@ -1,0 +1,13 @@
+# Power BI Desktop cache & user-local workspace settings
+*.abf
+**/.pbi/
+
+# Python artifacts
+**/__pycache__/
+*.pyc
+*.pyo
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+*.tmp

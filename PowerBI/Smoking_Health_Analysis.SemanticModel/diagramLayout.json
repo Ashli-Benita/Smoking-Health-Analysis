@@ -1,0 +1,110 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 450,
+            "y": 240
+          },
+          "nodeIndex": "Fact_PatientHealth",
+          "size": {
+            "height": 340,
+            "width": 250
+          }
+        },
+        {
+          "location": {
+            "x": 80,
+            "y": 40
+          },
+          "nodeIndex": "Dim_Date",
+          "size": {
+            "height": 220,
+            "width": 210
+          }
+        },
+        {
+          "location": {
+            "x": 80,
+            "y": 300
+          },
+          "nodeIndex": "Dim_Gender",
+          "size": {
+            "height": 140,
+            "width": 210
+          }
+        },
+        {
+          "location": {
+            "x": 80,
+            "y": 480
+          },
+          "nodeIndex": "Dim_Region",
+          "size": {
+            "height": 140,
+            "width": 210
+          }
+        },
+        {
+          "location": {
+            "x": 820,
+            "y": 40
+          },
+          "nodeIndex": "Dim_Smoking_Status",
+          "size": {
+            "height": 180,
+            "width": 220
+          }
+        },
+        {
+          "location": {
+            "x": 820,
+            "y": 260
+          },
+          "nodeIndex": "Dim_Organ",
+          "size": {
+            "height": 180,
+            "width": 220
+          }
+        },
+        {
+          "location": {
+            "x": 820,
+            "y": 480
+          },
+          "nodeIndex": "Dim_Age_Group",
+          "size": {
+            "height": 170,
+            "width": 220
+          }
+        },
+        {
+          "location": {
+            "x": 450,
+            "y": 20
+          },
+          "nodeIndex": "Key Measures",
+          "size": {
+            "height": 180,
+            "width": 240
+          }
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 90,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

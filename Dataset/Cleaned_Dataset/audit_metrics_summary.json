@@ -1,0 +1,111 @@
+{
+  "source_file": "c:\\Users\\KING\\OneDrive\\Desktop\\smoking health\\Smoking-Health-Analysis\\Dataset\\Original_Dataset\\Smoking_Health_Analysis.csv",
+  "source_sha256": "c1e0c4baf6993af099dcadd0c9bcc07adeb123a9adf959616aafc687eee91f19",
+  "cleaned_file": "c:\\Users\\KING\\OneDrive\\Desktop\\smoking health\\Smoking-Health-Analysis\\Dataset\\Cleaned_Dataset\\Smoking_Health_Analysis_Cleaned.csv",
+  "cleaned_sha256": "d0bad8817c4fd2b6f004c3825f89de8445542a166953203bbf34fae647885a4b",
+  "record_counts": {
+    "raw_rows": 10000,
+    "cleaned_rows": 10000,
+    "duplicate_patient_ids": 0,
+    "exact_duplicate_rows": 0,
+    "bp_consistency_valid": 9951,
+    "bp_systolic_lt_diastolic": 38,
+    "bp_systolic_eq_diastolic": 11,
+    "records_with_any_vital_iqr_outlier": 410
+  },
+  "iqr_stats": {
+    "Total_Cholesterol_mg_dL": {
+      "q1": 175.0,
+      "q3": 219.0,
+      "iqr": 44.0,
+      "lower_bound": 109.0,
+      "upper_bound": 285.0,
+      "below_count": 0,
+      "above_count": 32,
+      "total_outliers": 32
+    },
+    "Systolic_BP_mmHg": {
+      "q1": 113.0,
+      "q3": 134.0,
+      "iqr": 21.0,
+      "lower_bound": 81.5,
+      "upper_bound": 165.5,
+      "below_count": 0,
+      "above_count": 38,
+      "total_outliers": 38
+    },
+    "Diastolic_BP_mmHg": {
+      "q1": 71.0,
+      "q3": 84.0,
+      "iqr": 13.0,
+      "lower_bound": 51.5,
+      "upper_bound": 103.5,
+      "below_count": 53,
+      "above_count": 44,
+      "total_outliers": 97
+    },
+    "BMI": {
+      "q1": 23.2,
+      "q3": 29.8,
+      "iqr": 6.600000000000001,
+      "lower_bound": 13.3,
+      "upper_bound": 39.7,
+      "below_count": 0,
+      "above_count": 35,
+      "total_outliers": 35
+    },
+    "Resting_Heart_Rate_bpm": {
+      "q1": 68.0,
+      "q3": 82.0,
+      "iqr": 14.0,
+      "lower_bound": 47.0,
+      "upper_bound": 103.0,
+      "below_count": 45,
+      "above_count": 63,
+      "total_outliers": 108
+    },
+    "Cigarettes_Per_Day_Current_Smokers": {
+      "q1": 9.0,
+      "q3": 23.0,
+      "iqr": 14.0,
+      "lower_bound": -12.0,
+      "upper_bound": 44.0,
+      "total_outliers": 107
+    },
+    "Years_Smoking_Ever_Smokers": {
+      "q1": 6.0,
+      "q3": 26.0,
+      "iqr": 20.0,
+      "lower_bound": -24.0,
+      "upper_bound": 56.0,
+      "total_outliers": 0
+    }
+  },
+  "kpis": {
+    "total_patients": 10000,
+    "current_smokers": 3015,
+    "former_smokers": 2722,
+    "never_smokers": 4263,
+    "smoking_rate_pct": 30.15,
+    "former_smoker_rate_pct": 27.22,
+    "never_smoker_rate_pct": 42.63,
+    "avg_age": 51.25,
+    "avg_cholesterol": 196.89,
+    "max_cholesterol": 329,
+    "min_cholesterol": 110,
+    "avg_systolic_bp": 123.2,
+    "avg_diastolic_bp": 77.43,
+    "avg_bmi": 26.53,
+    "avg_resting_hr": 74.94,
+    "avg_cigs_per_day_all": 5.16,
+    "avg_cigs_per_day_current_smokers": 17.11,
+    "highest_cigs_per_day": 45,
+    "avg_years_smoking_all": 9.73,
+    "avg_years_smoking_ever_smokers": 16.96,
+    "patients_with_diagnosed_conditions": 5772,
+    "patients_without_diagnosed_conditions": 4228,
+    "health_condition_pct": 57.72,
+    "patients_with_recorded_organ": 7227,
+    "patients_without_recorded_organ": 2773
+  }
+}

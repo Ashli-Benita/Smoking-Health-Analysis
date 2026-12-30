@@ -1,0 +1,73 @@
+// ============================================================================
+// DAX CALCULATED COLUMNS - Fact_PatientHealth
+// Aligned with Sapphire IQ Objective 2 & Analytical Requirements
+// ============================================================================
+
+// 1. Broad Age Group (Sapphire IQ Objective 2.1: 18-29, 30-44, 45-59, 60+)
+Age_Group_Broad =
+SWITCH(
+    TRUE(),
+    'Fact_PatientHealth'[Age] <= 29, "18-29",
+    'Fact_PatientHealth'[Age] <= 44, "30-44",
+    'Fact_PatientHealth'[Age] <= 59, "45-59",
+    "60+"
+)
+
+// 2. Broad Age Group Sort Order
+Age_Group_Broad_Sort =
+SWITCH(
+    TRUE(),
+    'Fact_PatientHealth'[Age] <= 29, 1,
+    'Fact_PatientHealth'[Age] <= 44, 2,
+    'Fact_PatientHealth'[Age] <= 59, 3,
+    4
+)
+
+// 3. BP Risk Category (Sapphire IQ Objective 2.2: Reference classification only, NOT a medical diagnosis)
+// Aligned with standard AHA/ACC reference systolic & diastolic blood pressure cutoffs
+BP_Risk_Category =
+SWITCH(
+    TRUE(),
+    'Fact_PatientHealth'[Systolic_BP] < 120 && 'Fact_PatientHealth'[Diastolic_BP] < 80, "Lower Range",
+    'Fact_PatientHealth'[Systolic_BP] <= 129 && 'Fact_PatientHealth'[Diastolic_BP] < 80, "Elevated",
+    "High"
+)
+
+// 4. BP Risk Category Sort Order
+BP_Risk_Sort =
+SWITCH(
+    TRUE(),
+    'Fact_PatientHealth'[Systolic_BP] < 120 && 'Fact_PatientHealth'[Diastolic_BP] < 80, 1,
+    'Fact_PatientHealth'[Systolic_BP] <= 129 && 'Fact_PatientHealth'[Diastolic_BP] < 80, 2,
+    3
+)
+
+// 5. Estimated Smoking Exposure Level (Sapphire IQ Objective 4.2)
+// Uses Years_Smoking duration so Former Smokers (who have Cigarettes_Per_Day = 0) are accurately classified
+Smoking_Exposure_Level =
+SWITCH(
+    TRUE(),
+    'Fact_PatientHealth'[Smoking_Status] = "Never Smoked" || 'Fact_PatientHealth'[Years_Smoking] = 0, "None (0 Years)",
+    'Fact_PatientHealth'[Years_Smoking] <= 9, "Low (1-9 Years)",
+    'Fact_PatientHealth'[Years_Smoking] <= 24, "Moderate (10-24 Years)",
+    "High (25+ Years)"
+)
+
+// 6. Estimated Smoking Exposure Sort Order
+Smoking_Exposure_Sort =
+SWITCH(
+    TRUE(),
+    'Fact_PatientHealth'[Smoking_Status] = "Never Smoked" || 'Fact_PatientHealth'[Years_Smoking] = 0, 1,
+    'Fact_PatientHealth'[Years_Smoking] <= 9, 2,
+    'Fact_PatientHealth'[Years_Smoking] <= 24, 3,
+    4
+)
+
+// 7. Human-Readable Condition Status Label (for clean Donut & Stacked Visual Legends)
+Condition_Status =
+IF(
+    'Fact_PatientHealth'[Has_Diagnosed_Condition],
+    "Diagnosed Condition",
+    "No Diagnosed Condition"
+)
+

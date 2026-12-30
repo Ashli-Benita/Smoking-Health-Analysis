@@ -1,0 +1,7 @@
+expression pCleanedDatasetPath = "c:\\Users\\KING\\OneDrive\\Desktop\\smoking health\\Smoking-Health-Analysis\\Dataset\\Cleaned_Dataset\\Smoking_Health_Analysis_Cleaned.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d36ecffd-5e20-586a-b09a-c22394e0afe0
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

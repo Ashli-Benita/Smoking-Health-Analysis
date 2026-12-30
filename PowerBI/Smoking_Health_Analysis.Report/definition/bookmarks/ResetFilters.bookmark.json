@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
+  "displayName": "Reset All Filters",
+  "name": "ResetFilters",
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "ExecutiveHealthOverview",
+    "filters": {
+      "byExpr": []
+    },
+    "sections": {
+      "ExecutiveHealthOverview": {
+        "visualContainers": {}
+      },
+      "SmokingBehaviourAnalysis": {
+        "visualContainers": {}
+      },
+      "OrganWiseHealthAnalysis": {
+        "visualContainers": {}
+      },
+      "CholesterolBPAnalysis": {
+        "visualContainers": {}
+      },
+      "AgeGenderRegionalAnalysis": {
+        "visualContainers": {}
+      },
+      "PatientDetailsDrillThrough": {
+        "visualContainers": {}
+      }
+    }
+  }
+}

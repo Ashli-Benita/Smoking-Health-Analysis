@@ -1,0 +1,34 @@
+table Dim_Gender
+	lineageTag: 217ad2fe-64bd-5670-b3f4-c854de917479
+
+	column Gender
+		dataType: string
+		isKey
+		lineageTag: 55c198cc-9e12-55b2-97c6-d84e03e5eb1b
+		summarizeBy: none
+		sourceColumn: Gender
+		sortByColumn: Gender_Sort
+
+	column Gender_Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 10937557-247c-55cb-b285-6a90ebcdae0d
+		summarizeBy: none
+		sourceColumn: Gender_Sort
+
+	partition Dim_Gender = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(
+				        {
+				            {"Male", 1},
+				            {"Female", 2},
+				            {"Other", 3}
+				        },
+				        type table [Gender = text, Gender_Sort = Int64.Type]
+				    )
+				in
+				    Source
+

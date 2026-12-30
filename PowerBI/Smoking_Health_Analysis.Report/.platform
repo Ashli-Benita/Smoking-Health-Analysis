@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Smoking_Health_Analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "905ecbc0-701b-47a0-826c-3fd6501d0047"
+  }
+}

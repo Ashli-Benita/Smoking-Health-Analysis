@@ -1,0 +1,264 @@
+// ============================================================================
+// ADVANCED DAX MEASURES - Key Measures Table
+// Sapphire IQ Smoking & Health Analysis Dashboard
+// ============================================================================
+
+// --- 1. PATIENT VOLUME & SMOKING COHORT KPIs ---
+
+Total Patients =
+DISTINCTCOUNT('Fact_PatientHealth'[Patient_ID])
+
+Current Smokers =
+CALCULATE(
+    [Total Patients],
+    'Dim_Smoking_Status'[Smoking_Status] = "Current Smoker"
+)
+
+Former Smokers =
+CALCULATE(
+    [Total Patients],
+    'Dim_Smoking_Status'[Smoking_Status] = "Former Smoker"
+)
+
+Never Smokers =
+CALCULATE(
+    [Total Patients],
+    'Dim_Smoking_Status'[Smoking_Status] = "Never Smoked"
+)
+
+Smoking Rate =
+DIVIDE([Current Smokers], [Total Patients], 0)
+
+Former Smoker Rate =
+DIVIDE([Former Smokers], [Total Patients], 0)
+
+Never Smoker Rate =
+DIVIDE([Never Smokers], [Total Patients], 0)
+
+// --- 2. DEMOGRAPHIC & SMOKING BEHAVIOUR MEASURES ---
+
+Average Age =
+AVERAGE('Fact_PatientHealth'[Age])
+
+Average Cigarettes Per Day =
+AVERAGE('Fact_PatientHealth'[Cigarettes_Per_Day])
+
+Average Cigarettes Per Day (Current Smokers) =
+CALCULATE(
+    AVERAGE('Fact_PatientHealth'[Cigarettes_Per_Day]),
+    'Dim_Smoking_Status'[Smoking_Status] = "Current Smoker"
+)
+
+Highest Cigarettes Per Day =
+MAX('Fact_PatientHealth'[Cigarettes_Per_Day])
+
+Average Smoking Years =
+AVERAGE('Fact_PatientHealth'[Years_Smoking])
+
+Average Smoking Years (Ever Smokers) =
+CALCULATE(
+    AVERAGE('Fact_PatientHealth'[Years_Smoking]),
+    'Dim_Smoking_Status'[Smoking_Status] IN {"Current Smoker", "Former Smoker"}
+)
+
+// --- 3. HEALTH INDICATOR MEASURES ---
+
+Average Cholesterol =
+AVERAGE('Fact_PatientHealth'[Cholesterol])
+
+Maximum Cholesterol =
+MAX('Fact_PatientHealth'[Cholesterol])
+
+Minimum Cholesterol =
+MIN('Fact_PatientHealth'[Cholesterol])
+
+Average Systolic BP =
+AVERAGE('Fact_PatientHealth'[Systolic_BP])
+
+Average Diastolic BP =
+AVERAGE('Fact_PatientHealth'[Diastolic_BP])
+
+Average BMI =
+AVERAGE('Fact_PatientHealth'[BMI])
+
+Average Resting Heart Rate =
+AVERAGE('Fact_PatientHealth'[Resting_Heart_Rate])
+
+// --- 4. CONDITION & ORGAN ANALYTICS MEASURES ---
+
+Patients With Diagnosed Conditions =
+CALCULATE(
+    [Total Patients],
+    'Fact_PatientHealth'[Health_Condition] <> "No Diagnosed Condition"
+)
+
+Patients Without Diagnosed Conditions =
+CALCULATE(
+    [Total Patients],
+    'Fact_PatientHealth'[Health_Condition] = "No Diagnosed Condition"
+)
+
+Health Condition Percentage =
+DIVIDE([Patients With Diagnosed Conditions], [Total Patients], 0)
+
+Patients With Recorded Organ =
+CALCULATE(
+    [Total Patients],
+    'Dim_Organ'[Diagnosed_Organ] <> "No Recorded Organ Condition"
+)
+
+Organ-wise Patient Count =
+IF(
+    ISINSCOPE('Dim_Organ'[Diagnosed_Organ]),
+    [Total Patients],
+    [Patients With Recorded Organ]
+)
+
+// --- 5. REGIONAL MEASURES ---
+
+Regional Patient Count =
+CALCULATE(
+    [Total Patients],
+    KEEPFILTERS(VALUES('Dim_Region'[Region]))
+)
+
+Regional Share Percentage =
+DIVIDE(
+    [Total Patients],
+    CALCULATE([Total Patients], ALLSELECTED('Dim_Region'[Region])),
+    0
+)
+
+Current Smoker Percentage by Region =
+DIVIDE(
+    CALCULATE([Current Smokers], KEEPFILTERS(VALUES('Dim_Region'[Region]))),
+    CALCULATE([Total Patients], KEEPFILTERS(VALUES('Dim_Region'[Region]))),
+    0
+)
+
+// --- 6. DATA QUALITY & CONDITIONAL FORMATTING MEASURES ---
+
+Flagged BP Records Count =
+CALCULATE(
+    [Total Patients],
+    'Fact_PatientHealth'[BP_Consistency_Flag] <> "Valid (Systolic > Diastolic)"
+)
+
+Cholesterol Alert Color =
+VAR _Avg = [Average Cholesterol]
+RETURN
+SWITCH(
+    TRUE(),
+    ISBLANK(_Avg), "#64748B",
+    _Avg >= 240, "#DC2626",
+    _Avg >= 200, "#F59E0B",
+    "#0D9488"
+)
+
+Systolic BP Alert Color =
+VAR _Avg = [Average Systolic BP]
+RETURN
+SWITCH(
+    TRUE(),
+    ISBLANK(_Avg), "#64748B",
+    _Avg >= 130, "#DC2626",
+    _Avg >= 120, "#F59E0B",
+    "#0D9488"
+)
+
+BMI Alert Color =
+VAR _Avg = [Average BMI]
+RETURN
+SWITCH(
+    TRUE(),
+    ISBLANK(_Avg), "#64748B",
+    _Avg >= 30, "#DC2626",
+    _Avg >= 25, "#F59E0B",
+    _Avg >= 18.5, "#0D9488",
+    "#2563EB"
+)
+
+// --- 7. DYNAMIC TITLES, FILTER INDICATOR & EXECUTIVE INSIGHTS ---
+
+Dynamic Filter Indicator =
+VAR _Reg = IF(ISFILTERED('Dim_Region'[Region]), CONCATENATEX(VALUES('Dim_Region'[Region]), 'Dim_Region'[Region], ", "), "All Regions")
+VAR _Gen = IF(ISFILTERED('Dim_Gender'[Gender]), CONCATENATEX(VALUES('Dim_Gender'[Gender]), 'Dim_Gender'[Gender], ", "), "All Genders")
+VAR _Age = IF(ISFILTERED('Dim_Age_Group'[Age_Group]), CONCATENATEX(VALUES('Dim_Age_Group'[Age_Group]), 'Dim_Age_Group'[Age_Group], ", "), "All Ages")
+VAR _Smk = IF(ISFILTERED('Dim_Smoking_Status'[Smoking_Status]), CONCATENATEX(VALUES('Dim_Smoking_Status'[Smoking_Status]), 'Dim_Smoking_Status'[Smoking_Status], ", "), "All Smoking Groups")
+RETURN
+"Active Scope: " & _Reg & " | " & _Gen & " | " & _Age & " | " & _Smk
+
+Dynamic Title - Smoking Overview =
+"Patient Health & Smoking Overview (" & FORMAT([Total Patients], "#,##0") & " Patients)"
+
+Executive Insight - Cholesterol Comparison =
+VAR _Summary =
+    ADDCOLUMNS(
+        VALUES('Dim_Smoking_Status'[Smoking_Status]),
+        "@AvgChol", [Average Cholesterol]
+    )
+VAR _TopRow = TOPN(1, _Summary, [@AvgChol], DESC)
+VAR _TopGroup = MAXX(_TopRow, 'Dim_Smoking_Status'[Smoking_Status])
+VAR _TopVal = MAXX(_TopRow, [@AvgChol])
+RETURN
+IF(
+    ISBLANK(_TopGroup),
+    "No matching records.",
+    "Highest cholesterol: " & _TopGroup & " (" & FORMAT(_TopVal, "0.0") & " mg/dL, assoc.)"
+)
+
+Executive Insight - Regional Smoking Rate =
+VAR _Summary =
+    ADDCOLUMNS(
+        VALUES('Dim_Region'[Region]),
+        "@SmkRate", [Current Smoker Percentage by Region],
+        "@Vol", [Total Patients]
+    )
+VAR _TopRow = TOPN(1, _Summary, [@SmkRate], DESC)
+VAR _TopRegion = MAXX(_TopRow, 'Dim_Region'[Region])
+VAR _TopRate = MAXX(_TopRow, [@SmkRate])
+RETURN
+IF(
+    ISBLANK(_TopRegion),
+    "No regional records available in the active scope.",
+    _TopRegion & " exhibits the highest observed current smoking rate at " &
+    FORMAT(_TopRate, "0.0%") & " across the selected demographic filters."
+)
+
+Executive Insight - Organ & Condition Summary =
+VAR _OrganSummary =
+    ADDCOLUMNS(
+        FILTER(VALUES('Dim_Organ'[Diagnosed_Organ]), 'Dim_Organ'[Diagnosed_Organ] <> "No Recorded Organ Condition"),
+        "@Cnt", [Total Patients]
+    )
+VAR _TopOrganRow = TOPN(1, _OrganSummary, [@Cnt], DESC)
+VAR _TopOrgan = MAXX(_TopOrganRow, 'Dim_Organ'[Diagnosed_Organ])
+VAR _TopOrganCnt = MAXX(_TopOrganRow, [@Cnt])
+VAR _CondSummary =
+    ADDCOLUMNS(
+        FILTER(VALUES('Fact_PatientHealth'[Health_Condition]), 'Fact_PatientHealth'[Health_Condition] <> "No Diagnosed Condition"),
+        "@Cnt", [Total Patients]
+    )
+VAR _TopCondRow = TOPN(1, _CondSummary, [@Cnt], DESC)
+VAR _TopCond = MAXX(_TopCondRow, 'Fact_PatientHealth'[Health_Condition])
+VAR _TopCondCnt = MAXX(_TopCondRow, [@Cnt])
+RETURN
+"Largest recorded organ category: " & COALESCE(_TopOrgan, "None") & " (" & FORMAT(COALESCE(_TopOrganCnt, 0), "#,##0") &
+" patients). Most frequent specific condition: " & COALESCE(_TopCond, "None") & " (" & FORMAT(COALESCE(_TopCondCnt, 0), "#,##0") & " patients)."
+
+Executive Insight - BP & Age Summary =
+VAR _SBP_Curr = CALCULATE([Average Systolic BP], 'Dim_Smoking_Status'[Smoking_Status] = "Current Smoker")
+VAR _SBP_Nev = CALCULATE([Average Systolic BP], 'Dim_Smoking_Status'[Smoking_Status] = "Never Smoked")
+RETURN
+"Systolic BP: Current " & FORMAT(COALESCE(_SBP_Curr, 0), "0.0") & " vs. Never " &
+FORMAT(COALESCE(_SBP_Nev, 0), "0.0") & " mmHg"
+
+Selected Patient Profile Card =
+IF(
+    HASONEVALUE('Fact_PatientHealth'[Patient_ID]),
+    "Patient " & SELECTEDVALUE('Fact_PatientHealth'[Patient_ID]) & " | Age " & SELECTEDVALUE('Fact_PatientHealth'[Age]) &
+    " (" & SELECTEDVALUE('Fact_PatientHealth'[Gender]) & ", " & SELECTEDVALUE('Fact_PatientHealth'[Region]) & ") | " &
+    SELECTEDVALUE('Fact_PatientHealth'[Smoking_Status]) & " | Organ: " & SELECTEDVALUE('Fact_PatientHealth'[Diagnosed_Organ]) &
+    " | Condition: " & SELECTEDVALUE('Fact_PatientHealth'[Health_Condition]),
+    "Select a Patient_ID from the table or drill through to inspect an individual patient summary."
+)

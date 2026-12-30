@@ -1,0 +1,1 @@
+"c:\Users\KING\OneDrive\Desktop\smoking health\Smoking-Health-Analysis\Dataset\Cleaned_Dataset\Smoking_Health_Analysis_Cleaned.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

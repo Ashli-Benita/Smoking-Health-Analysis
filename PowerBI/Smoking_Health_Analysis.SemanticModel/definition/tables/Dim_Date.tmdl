@@ -1,0 +1,126 @@
+table Dim_Date
+	lineageTag: f50d5ac6-360b-5d2e-be3c-79b04c0d26c7
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 868f2ec0-5e16-595b-ad3e-24d0dfd65cd8
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b8f7b3d-7794-5c89-a452-e23afaca928a
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter_Number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f13327c5-d0dc-5eba-be0b-e7fdd9c5f8c8
+		summarizeBy: none
+		sourceColumn: Quarter_Number
+
+	column Quarter
+		dataType: string
+		lineageTag: 05561209-78fc-55f6-9225-2b9fb6bdc830
+		summarizeBy: none
+		sourceColumn: Quarter
+		sortByColumn: Quarter_Number
+
+	column Month_Number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 11d042f0-7399-598a-8bf8-54ccc5beebc3
+		summarizeBy: none
+		sourceColumn: Month_Number
+
+	column Month_Name
+		dataType: string
+		lineageTag: 50e3bb41-0257-58b3-aada-e7c199a0d6d7
+		summarizeBy: none
+		sourceColumn: Month_Name
+		sortByColumn: Month_Number
+
+	column Month_Short
+		dataType: string
+		lineageTag: 9b7fa00a-4e78-5c1d-9ae7-240771c3b815
+		summarizeBy: none
+		sourceColumn: Month_Short
+		sortByColumn: Month_Number
+
+	column Year_Month
+		dataType: string
+		lineageTag: 944d54a8-0eb4-50e5-a66d-d1e5b7c09841
+		summarizeBy: none
+		sourceColumn: Year_Month
+		sortByColumn: Year_Month_Sort
+
+	column Year_Month_Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 76da1fb1-5a05-5a82-8d69-2fd265279b09
+		summarizeBy: none
+		sourceColumn: Year_Month_Sort
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: d9394923-6c0d-5414-9ca4-21608a11b120
+		summarizeBy: none
+		sourceColumn: Day
+
+	column Day_of_Week
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b4dcb862-d66a-5576-80a0-3fe241e90da5
+		summarizeBy: none
+		sourceColumn: Day_of_Week
+
+	column Day_Name
+		dataType: string
+		lineageTag: 5da3db08-70a6-59c2-ac96-86f9a3d81da5
+		summarizeBy: none
+		sourceColumn: Day_Name
+		sortByColumn: Day_of_Week
+
+	column Year_Coverage_Note
+		dataType: string
+		lineageTag: 953ee722-279a-574a-af1e-0cc8472212e9
+		summarizeBy: none
+		sourceColumn: Year_Coverage_Note
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				let
+				    StartDate = #date(2021, 1, 1),
+				    EndDate = #date(2026, 12, 31),
+				    DayCount = Duration.Days(EndDate - StartDate) + 1,
+				    DateList = List.Dates(StartDate, DayCount, #duration(1, 0, 0, 0)),
+				    ToTable = Table.FromList(DateList, Splitter.SplitByNothing(), {"Date"}, null, ExtraValues.Error),
+				    TypedDate = Table.TransformColumnTypes(ToTable, {{"Date", type date}}),
+				    AddYear = Table.AddColumn(TypedDate, "Year", each Date.Year([Date]), Int64.Type),
+				    AddQuarterNum = Table.AddColumn(AddYear, "Quarter_Number", each Date.QuarterOfYear([Date]), Int64.Type),
+				    AddQuarter = Table.AddColumn(AddQuarterNum, "Quarter", each "Q" & Number.ToText([Quarter_Number]), type text),
+				    AddMonthNum = Table.AddColumn(AddQuarter, "Month_Number", each Date.Month([Date]), Int64.Type),
+				    AddMonthName = Table.AddColumn(AddMonthNum, "Month_Name", each Date.MonthName([Date]), type text),
+				    AddMonthShort = Table.AddColumn(AddMonthName, "Month_Short", each Text.Start([Month_Name], 3), type text),
+				    AddYearMonth = Table.AddColumn(AddMonthShort, "Year_Month", each Number.ToText([Year]) & "-" & Text.PadStart(Number.ToText([Month_Number]), 2, "0"), type text),
+				    AddYearMonthSort = Table.AddColumn(AddYearMonth, "Year_Month_Sort", each [Year] * 100 + [Month_Number], Int64.Type),
+				    AddDay = Table.AddColumn(AddYearMonthSort, "Day", each Date.Day([Date]), Int64.Type),
+				    AddDayOfWeek = Table.AddColumn(AddDay, "Day_of_Week", each Date.DayOfWeek([Date], Day.Monday) + 1, Int64.Type),
+				    AddDayName = Table.AddColumn(AddDayOfWeek, "Day_Name", each Date.DayOfWeekName([Date]), type text),
+				    AddPartialYearFlag = Table.AddColumn(AddDayName, "Year_Coverage_Note", each if [Year] = 2026 then "2026 (Jan-Sep Observed)" else "Full Year", type text)
+				in
+				    AddPartialYearFlag
+

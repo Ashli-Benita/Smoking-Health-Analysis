@@ -1,0 +1,361 @@
+table Fact_PatientHealth
+	lineageTag: 7327f741-91ab-5227-a125-f8fd456d7062
+
+	column Patient_ID
+		dataType: string
+		isKey
+		lineageTag: 62ff6225-1b2a-57b3-9be8-abb02a44d746
+		summarizeBy: none
+		sourceColumn: Patient_ID
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: d3ce27e8-c5a6-568b-961a-e43c975668be
+		summarizeBy: none
+		sourceColumn: Age
+
+	column Gender
+		dataType: string
+		lineageTag: 65f8638c-aa5f-5947-a18b-5d25937bd0ad
+		summarizeBy: none
+		sourceColumn: Gender
+
+	column Region
+		dataType: string
+		lineageTag: 52c8f6f2-7b54-5ff4-a775-0a7433f63424
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Diagnosis_Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 557f1338-8e96-57ed-a781-1499f67d5a91
+		summarizeBy: none
+		sourceColumn: Diagnosis_Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Smoking_Status
+		dataType: string
+		lineageTag: 1f16cfdb-693b-5408-924e-09076e738338
+		summarizeBy: none
+		sourceColumn: Smoking_Status
+
+	column Cigarettes_Per_Day
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 76e52b85-b61d-5428-af40-40d9dd040cc1
+		summarizeBy: none
+		sourceColumn: Cigarettes_Per_Day
+
+	column Years_Smoking
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 1385e67c-0762-5339-9dc5-68ec553f7079
+		summarizeBy: none
+		sourceColumn: Years_Smoking
+
+	column Diagnosed_Organ
+		dataType: string
+		lineageTag: 5d5ee139-4a2f-52bb-b985-835e320b0ef0
+		summarizeBy: none
+		sourceColumn: Diagnosed_Organ
+
+	column Health_Condition
+		dataType: string
+		lineageTag: fbf99dbc-07c0-5e57-ba93-39a828c975c2
+		summarizeBy: none
+		sourceColumn: Health_Condition
+
+	column Cholesterol
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 9faf6df4-1884-51ed-ba81-dfbf2481e975
+		summarizeBy: none
+		sourceColumn: Cholesterol
+
+	column Systolic_BP
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 3056d506-3409-5e89-b685-3d667a1c886b
+		summarizeBy: none
+		sourceColumn: Systolic_BP
+
+	column Diastolic_BP
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 83b1ad09-21da-5140-b982-fe9215bc7114
+		summarizeBy: none
+		sourceColumn: Diastolic_BP
+
+	column BMI
+		dataType: double
+		formatString: 0.0
+		lineageTag: 65cc1b4e-555d-5bc0-9732-6022132c8aec
+		summarizeBy: none
+		sourceColumn: BMI
+
+	column Resting_Heart_Rate
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 5c65af46-c435-5006-b3c8-fba9bbe2c58e
+		summarizeBy: none
+		sourceColumn: Resting_Heart_Rate
+
+	column Age_Group
+		dataType: string
+		lineageTag: fa9a672f-e6ff-5047-b1d8-d9adbfdba3bd
+		summarizeBy: none
+		sourceColumn: Age_Group
+
+	column Estimated_Current_Pack_Years
+		dataType: double
+		formatString: 0.00
+		lineageTag: d4cf089c-8c6c-51c0-91b8-16e3a80e8603
+		summarizeBy: none
+		sourceColumn: Estimated_Current_Pack_Years
+
+	column Cigarettes_Bucket
+		dataType: string
+		lineageTag: 25a86bcf-a1c0-5299-8cc7-211674b5ab93
+		summarizeBy: none
+		sourceColumn: Cigarettes_Bucket
+		sortByColumn: Cigarettes_Bucket_Sort
+
+	column Cigarettes_Bucket_Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f076562e-2aaf-52e3-b3ec-200d0fb67c73
+		summarizeBy: none
+		sourceColumn: Cigarettes_Bucket_Sort
+
+	column Years_Smoking_Bucket
+		dataType: string
+		lineageTag: f15395b1-861f-5aed-9166-c04800dfe961
+		summarizeBy: none
+		sourceColumn: Years_Smoking_Bucket
+		sortByColumn: Years_Smoking_Bucket_Sort
+
+	column Years_Smoking_Bucket_Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0deee5c6-864c-5d35-8f22-c1761dd054a8
+		summarizeBy: none
+		sourceColumn: Years_Smoking_Bucket_Sort
+
+	column BMI_Category
+		dataType: string
+		lineageTag: 6a3f3119-9623-5a72-a0b5-739d8fd4a686
+		summarizeBy: none
+		sourceColumn: BMI_Category
+		sortByColumn: BMI_Category_Sort
+
+	column BMI_Category_Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fb2cb189-56e2-5904-94fe-b30f06ce3687
+		summarizeBy: none
+		sourceColumn: BMI_Category_Sort
+
+	column Cholesterol_Band
+		dataType: string
+		lineageTag: 59153ce2-9398-56f6-adc6-2c4d0470f906
+		summarizeBy: none
+		sourceColumn: Cholesterol_Band
+		sortByColumn: Cholesterol_Band_Sort
+
+	column Cholesterol_Band_Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 97ff4190-51bf-5ead-89d3-0726dc344e04
+		summarizeBy: none
+		sourceColumn: Cholesterol_Band_Sort
+
+	column Has_Recorded_Organ
+		dataType: boolean
+		lineageTag: b287ecd1-eba1-5070-9e2c-eeca8723644f
+		summarizeBy: none
+		sourceColumn: Has_Recorded_Organ
+
+	column Has_Diagnosed_Condition
+		dataType: boolean
+		lineageTag: 5af80901-683e-5bce-85f7-2f6d0277e166
+		summarizeBy: none
+		sourceColumn: Has_Diagnosed_Condition
+
+	column BP_Consistency_Flag
+		dataType: string
+		lineageTag: 552b3702-8dd3-5a1d-849f-cdb754b5b651
+		summarizeBy: none
+		sourceColumn: BP_Consistency_Flag
+
+	column Age_Initiation_Gap
+		dataType: int64
+		formatString: 0
+		lineageTag: 95b8b00b-ac06-52fb-9eb5-894237f2f621
+		summarizeBy: none
+		sourceColumn: Age_Initiation_Gap
+
+	column Vital_IQR_Outlier_Count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8892329a-5c9e-5802-a772-07b2403aa6fe
+		summarizeBy: none
+		sourceColumn: Vital_IQR_Outlier_Count
+
+	column Vital_IQR_Outlier_Fields
+		dataType: string
+		lineageTag: 62fcfe56-1e66-5712-8be7-6a9892c15b85
+		summarizeBy: none
+		sourceColumn: Vital_IQR_Outlier_Fields
+
+	column Data_Quality_Status
+		dataType: string
+		lineageTag: c629f3d6-9971-51ce-8ddd-e9ca599344c6
+		summarizeBy: none
+		sourceColumn: Data_Quality_Status
+
+	column Age_Group_Broad = SWITCH(TRUE(), 'Fact_PatientHealth'[Age] <= 29, "18-29", 'Fact_PatientHealth'[Age] <= 44, "30-44", 'Fact_PatientHealth'[Age] <= 59, "45-59", "60+")
+		dataType: string
+		lineageTag: f0466b64-7447-5af9-bd00-bd052e1bcd94
+		summarizeBy: none
+		sortByColumn: Age_Group_Broad_Sort
+
+	column Age_Group_Broad_Sort = SWITCH(TRUE(), 'Fact_PatientHealth'[Age] <= 29, 1, 'Fact_PatientHealth'[Age] <= 44, 2, 'Fact_PatientHealth'[Age] <= 59, 3, 4)
+		dataType: int64
+		isHidden
+		lineageTag: e7493047-c396-5432-9b9a-43344bce7638
+		summarizeBy: none
+
+	column BP_Risk_Category = SWITCH(TRUE(), 'Fact_PatientHealth'[Systolic_BP] < 120 && 'Fact_PatientHealth'[Diastolic_BP] < 80, "Lower Range", 'Fact_PatientHealth'[Systolic_BP] <= 129 && 'Fact_PatientHealth'[Diastolic_BP] < 80, "Elevated", "High")
+		dataType: string
+		lineageTag: b7975942-a176-50a7-b11c-7efe514eca99
+		summarizeBy: none
+		sortByColumn: BP_Risk_Sort
+
+	column BP_Risk_Sort = SWITCH(TRUE(), 'Fact_PatientHealth'[Systolic_BP] < 120 && 'Fact_PatientHealth'[Diastolic_BP] < 80, 1, 'Fact_PatientHealth'[Systolic_BP] <= 129 && 'Fact_PatientHealth'[Diastolic_BP] < 80, 2, 3)
+		dataType: int64
+		isHidden
+		lineageTag: be16d204-9926-5b24-8134-29db11677ac9
+		summarizeBy: none
+
+	column Smoking_Exposure_Level = SWITCH(TRUE(), 'Fact_PatientHealth'[Smoking_Status] = "Never Smoked" || 'Fact_PatientHealth'[Years_Smoking] = 0, "None (0 Years)", 'Fact_PatientHealth'[Years_Smoking] <= 9, "Low (1-9 Years)", 'Fact_PatientHealth'[Years_Smoking] <= 24, "Moderate (10-24 Years)", "High (25+ Years)")
+		dataType: string
+		lineageTag: 12b8bb4a-461a-509b-a1af-af7bdd17d7ff
+		summarizeBy: none
+		sortByColumn: Smoking_Exposure_Sort
+
+	column Smoking_Exposure_Sort = SWITCH(TRUE(), 'Fact_PatientHealth'[Smoking_Status] = "Never Smoked" || 'Fact_PatientHealth'[Years_Smoking] = 0, 1, 'Fact_PatientHealth'[Years_Smoking] <= 9, 2, 'Fact_PatientHealth'[Years_Smoking] <= 24, 3, 4)
+		dataType: int64
+		isHidden
+		lineageTag: e3f51d8a-b0ff-5195-a2bc-45bddc40fbcd
+		summarizeBy: none
+
+	column Condition_Status = IF('Fact_PatientHealth'[Has_Diagnosed_Condition], "Diagnosed Condition", "No Diagnosed Condition")
+		dataType: string
+		lineageTag: 4cc932d6-4db6-571b-b00e-42367e049f7f
+		summarizeBy: none
+
+	partition Fact_PatientHealth = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(pCleanedDatasetPath),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]
+				    ),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    TrimmedText = Table.TransformColumns(
+				        PromotedHeaders,
+				        {
+				            {"Patient_ID", each Text.Upper(Text.Trim(Text.From(_))), type text},
+				            {"Gender", each Text.Trim(Text.From(_)), type text},
+				            {"Region", each Text.Trim(Text.From(_)), type text},
+				            {"Smoking_Status", each Text.Trim(Text.From(_)), type text},
+				            {"Diagnosed_Organ", each Text.Trim(Text.From(_)), type text},
+				            {"Health_Condition", each Text.Trim(Text.From(_)), type text},
+				            {"Age_Group", each Text.Trim(Text.From(_)), type text},
+				            {"Cigarettes_Bucket", each Text.Trim(Text.From(_)), type text},
+				            {"Years_Smoking_Bucket", each Text.Trim(Text.From(_)), type text},
+				            {"BMI_Category", each Text.Trim(Text.From(_)), type text},
+				            {"Cholesterol_Band", each Text.Trim(Text.From(_)), type text},
+				            {"BP_Consistency_Flag", each Text.Trim(Text.From(_)), type text},
+				            {"Vital_IQR_Outlier_Fields", each Text.Trim(Text.From(_)), type text},
+				            {"Data_Quality_Status", each Text.Trim(Text.From(_)), type text}
+				        }
+				    ),
+				    FilteredValidIDs = Table.SelectRows(TrimmedText, each [Patient_ID] <> null and [Patient_ID] <> ""),
+				    DeduplicatedIDs = Table.Distinct(FilteredValidIDs, {"Patient_ID"}),
+				    TypedFact = Table.TransformColumnTypes(
+				        DeduplicatedIDs,
+				        {
+				            {"Patient_ID", type text},
+				            {"Age", Int64.Type},
+				            {"Gender", type text},
+				            {"Region", type text},
+				            {"Diagnosis_Date", type date},
+				            {"Smoking_Status", type text},
+				            {"Cigarettes_Per_Day", Int64.Type},
+				            {"Years_Smoking", Int64.Type},
+				            {"Diagnosed_Organ", type text},
+				            {"Health_Condition", type text},
+				            {"Total_Cholesterol_mg_dL", Int64.Type},
+				            {"Systolic_BP_mmHg", Int64.Type},
+				            {"Diastolic_BP_mmHg", Int64.Type},
+				            {"BMI", type number},
+				            {"Resting_Heart_Rate_bpm", Int64.Type},
+				            {"Age_Group", type text},
+				            {"Estimated_Current_Pack_Years", type number},
+				            {"Cigarettes_Bucket", type text},
+				            {"Cigarettes_Bucket_Sort", Int64.Type},
+				            {"Years_Smoking_Bucket", type text},
+				            {"Years_Smoking_Bucket_Sort", Int64.Type},
+				            {"BMI_Category", type text},
+				            {"BMI_Category_Sort", Int64.Type},
+				            {"Cholesterol_Band", type text},
+				            {"Cholesterol_Band_Sort", Int64.Type},
+				            {"Has_Recorded_Organ", type logical},
+				            {"Has_Diagnosed_Condition", type logical},
+				            {"BP_Consistency_Flag", type text},
+				            {"Age_Initiation_Gap", Int64.Type},
+				            {"Vital_IQR_Outlier_Count", Int64.Type},
+				            {"Vital_IQR_Outlier_Fields", type text},
+				            {"Data_Quality_Status", type text}
+				        },
+				        "en-US"
+				    ),
+				    SelectedColumns = Table.SelectColumns(
+				        TypedFact,
+				        {
+				            "Patient_ID", "Age", "Gender", "Region", "Diagnosis_Date",
+				            "Smoking_Status", "Cigarettes_Per_Day", "Years_Smoking",
+				            "Diagnosed_Organ", "Health_Condition",
+				            "Total_Cholesterol_mg_dL", "Systolic_BP_mmHg", "Diastolic_BP_mmHg",
+				            "BMI", "Resting_Heart_Rate_bpm", "Age_Group",
+				            "Estimated_Current_Pack_Years",
+				            "Cigarettes_Bucket", "Cigarettes_Bucket_Sort",
+				            "Years_Smoking_Bucket", "Years_Smoking_Bucket_Sort",
+				            "BMI_Category", "BMI_Category_Sort",
+				            "Cholesterol_Band", "Cholesterol_Band_Sort",
+				            "Has_Recorded_Organ", "Has_Diagnosed_Condition",
+				            "BP_Consistency_Flag", "Age_Initiation_Gap",
+				            "Vital_IQR_Outlier_Count", "Vital_IQR_Outlier_Fields", "Data_Quality_Status"
+				        }
+				    ),
+				    RenamedToStarSchema = Table.RenameColumns(
+				        SelectedColumns,
+				        {
+				            {"Total_Cholesterol_mg_dL", "Cholesterol"},
+				            {"Systolic_BP_mmHg", "Systolic_BP"},
+				            {"Diastolic_BP_mmHg", "Diastolic_BP"},
+				            {"Resting_Heart_Rate_bpm", "Resting_Heart_Rate"}
+				        }
+				    )
+				in
+				    RenamedToStarSchema
+

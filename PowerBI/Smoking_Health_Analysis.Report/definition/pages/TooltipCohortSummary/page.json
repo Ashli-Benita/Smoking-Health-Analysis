@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "TooltipCohortSummary",
+  "displayName": "Cohort Summary Tooltip",
+  "displayOption": "FitToPage",
+  "width": 340,
+  "height": 220,
+  "type": "Tooltip",
+  "visibility": "HiddenInViewMode"
+}
